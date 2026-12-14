@@ -7,7 +7,7 @@ $(error PS4_PAYLOAD_SDK is undefined)
 endif
 include $(PS4_PAYLOAD_SDK)/toolchain/orbis.mk
 
-BIN := build/ps4/gdbsrv-ps4.elf
+BIN := build/ps4/gdbsrv_nxg-ps4.elf
 SRCS := gdb_serve.c gdb_resp.c gdb_sig.c gdb_pkt.c
 SRCS += main.c gdb_arch.c elfldr.c
 VERSION_TAG := $(shell git describe --abbrev=6 --dirty --always --tags)

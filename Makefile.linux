@@ -1,5 +1,5 @@
 PLATFORM := linux
-BIN := build/linux/gdbsrv-linux.elf
+BIN := build/linux/gdbsrv_nxg-linux.elf
 SRCS := gdb_serve.c gdb_resp.c gdb_sig.c gdb_pkt.c
 SRCS += main.c gdb_arch.c
 CFLAGS := -Iheaders -Iheaders/linux -Wall -DGDB_PKT_TRACE

@@ -7,7 +7,7 @@ $(error PS5_PAYLOAD_SDK is undefined)
 endif
 include $(PS5_PAYLOAD_SDK)/toolchain/prospero.mk
 
-BIN := build/ps5/gdbsrv-ps5.elf
+BIN := build/ps5/gdbsrv_nxg-ps5.elf
 SRCS := gdb_serve.c gdb_resp.c gdb_sig.c gdb_pkt.c
 SRCS += main.c gdb_arch.c elfldr.c
 VERSION_TAG := $(shell git describe --abbrev=6 --dirty --always --tags)

@@ -52,16 +52,16 @@ jobs:
       - name: Upload PS4 build
         uses: actions/upload-artifact@v4
         with:
-          name: gdbsrv-ps4
+          name: gdbsrv_nxg-ps4
           path: |
-            build/ps4/gdbsrv-ps4.elf
-            build/ps4/gdbsrv-ps4.bin
+            build/ps4/gdbsrv_nxg-ps4.elf
+            build/ps4/gdbsrv_nxg-ps4.bin
           if-no-files-found: error
 
       - name: Upload PS5 build
         uses: actions/upload-artifact@v4
         with:
-          name: gdbsrv-ps5
+          name: gdbsrv_nxg-ps5
           path: |
-            build/ps5/gdbsrv-ps5.elf
+            build/ps5/gdbsrv_nxg-ps5.elf
           if-no-files-found: error

@@ -1,4 +1,4 @@
-# gdbsrv
+# gdbsrv-nxg
 
 This is a simple GDB server that can be executed on a PS4 or
 PS5 that has been jailbroken and is running an ELF loader. The server
@@ -17,7 +17,7 @@ export PS4_PAYLOAD_SDK=/opt/ps-payload-sdk/ps4
 make PLATFORM=ps4
 ```
 
-The payload is written to `build/ps4/gdbsrv-ps4.elf`.
+The payload is written to `build/ps4/gdbsrv_nxg-ps4.elf`.
 
 ## Building for the PS5
 
@@ -29,7 +29,7 @@ export PS5_PAYLOAD_SDK=/opt/ps-payload-sdk/ps5
 make PLATFORM=ps5
 ```
 
-The payload is written to `build/ps5/gdbsrv-ps5.elf`.
+The payload is written to `build/ps5/gdbsrv_nxg-ps5.elf`.
 
 ## Building for GNU/Linux systems
 
@@ -43,8 +43,8 @@ make PLATFORM=linux
 Object files are placed under `build/<platform>/objects/`. Clean with
 `make PLATFORM=ps5 clean` and format the sources with
 `make PLATFORM=ps5 format`. One GitHub Actions workflow builds both consoles
-with the [payload SDK][sdk] and uploads separate `gdbsrv-ps4` and
-`gdbsrv-ps5` artifacts.
+with the [payload SDK][sdk] and uploads separate `gdbsrv_nxg-ps4` and
+`gdbsrv_nxg-ps5` artifacts.
 
 ## Usage
 
@@ -54,10 +54,10 @@ port (9021 by default). For PS5:
 ```console
 PS5_HOST=ps5
 PS5_PORT=9021
-nc -q0 "$PS5_HOST" "$PS5_PORT" < build/ps5/gdbsrv-ps5.elf
+nc -q0 "$PS5_HOST" "$PS5_PORT" < build/ps5/gdbsrv_nxg-ps5.elf
 ```
 
-For PS4, use `build/ps4/gdbsrv-ps4.elf`. Once the server is running, connect gdb
+For PS4, use `build/ps4/gdbsrv_nxg-ps4.elf`. Once the server is running, connect gdb
 to port 2159:
 
 ```console
@@ -87,5 +87,5 @@ allow us to discuss the solution properly before you commit time and effort.
 gdbsrv is licensed under the GPLv3+.
 
 [sdk]: https://github.com/ps-payload-dev/sdk-nxg
-[issues]: https://github.com/ps-payload-dev/gdbsrv/issues/new
+[issues]: https://github.com/ps-payload-dev/gdbsrv-nxg/issues/new
 [upstream]: https://github.com/ps5-payload-dev/gdbsrv
