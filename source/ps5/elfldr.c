@@ -708,7 +708,7 @@ elfldr_spawn(char *argv[], int stdio, intptr_t *baseaddr) {
     pt_detach(pid, 0);
     return -1;
   }
-  brkpoint += 58;
+  brkpoint += kernel_get_fw_version() < 0x14000000 ? 58 : 63;
   if(pt_copyout(pid, brkpoint, &orginstr, sizeof(orginstr))) {
     LOG_PERROR("pt_copyout");
     kill(pid, SIGKILL);
