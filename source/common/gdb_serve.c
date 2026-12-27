@@ -56,7 +56,6 @@ gdb_thread(void *args) {
   }
 
   gdb_response_session(fd);
-  close(fd);
   pthread_exit(NULL);
 
   return NULL;
@@ -201,7 +200,12 @@ gdb_serve(uint16_t port) {
     stale = 0;
     fcntl(connfd, F_SETFL, fcntl(connfd, F_GETFL, 0) & ~O_NONBLOCK);
 
-    pthread_create(&trd, NULL, gdb_thread, (void *)(long)connfd);
+    if(pthread_create(&trd, NULL, gdb_thread, (void *)(long)connfd)) {
+      LOG_PUTS("pthread_create failed");
+      close(connfd);
+      continue;
+    }
+    pthread_detach(trd);
   }
 
   return close(srvfd);

@@ -121,7 +121,7 @@ gdb_response_stdio(gdb_session_t *sess) {
 
     default:
       if(fds[0].revents & POLLIN) {
-        if((len = read(sess->fd, buf, 1)) < 0) {
+        if((len = read(sess->fd, buf, 1)) <= 0) {
           LOG_PERROR("read");
           return SIGSTOP;
         }
